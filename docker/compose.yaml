@@ -1,0 +1,12 @@
+services:
+  train:
+    build: ../docker-train
+    env_file:
+      - ${TRAIN_ENV_FILE:-../.env}
+    environment:
+      MODEL_DIR: /artifacts
+    volumes:
+      - model_data:/artifacts
+
+volumes:
+  model_data:
