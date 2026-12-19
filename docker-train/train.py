@@ -82,9 +82,9 @@ def save_pipeline(model: Pipeline, path: Path) -> None:
         temporary_path.replace(path)
 
 
-def main() -> None:
-    listings = read_listings()
-    print(f"Из S3 прочитано {len(listings):,} строк")
+def split_listings(
+    listings: pd.DataFrame,
+) -> tuple[pd.DataFrame, pd.DataFrame, pd.Series, pd.Series]:
     listings = listings.dropna(subset=["listing_id", "price"])
     features = listings[NUMERIC_FEATURES + CATEGORICAL_FEATURES]
     target = listings["price"]
@@ -92,8 +92,18 @@ def main() -> None:
 
     splitter = GroupShuffleSplit(n_splits=1, test_size=0.2, random_state=RANDOM_STATE)
     train_idx, test_idx = next(splitter.split(features, groups=groups))
-    X_train, X_test = features.iloc[train_idx], features.iloc[test_idx]
-    y_train, y_test = target.iloc[train_idx], target.iloc[test_idx]
+    return (
+        features.iloc[train_idx],
+        features.iloc[test_idx],
+        target.iloc[train_idx],
+        target.iloc[test_idx],
+    )
+
+
+def main() -> None:
+    listings = read_listings()
+    print(f"Из S3 прочитано {len(listings):,} строк")
+    X_train, X_test, y_train, y_test = split_listings(listings)
     print(f"Train: {len(X_train):,} строк. Test: {len(X_test):,} строк")
 
     model = build_pipeline()

@@ -37,3 +37,11 @@ python3.15 -m venv .venv
 ## ДЗ 2
 
 Запустите [03_mlflow.ipynb](nb/03_mlflow.ipynb)
+
+### Тесты
+
+```bash
+source .venv/bin/activate
+python -m pip install -r tests/requirements.txt
+pytest
+```
