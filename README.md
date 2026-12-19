@@ -33,3 +33,7 @@ curl -fsS http://127.0.0.1:8000/predict \
 python3.15 -m venv .venv
 .venv/bin/python -m pip install -r nb/requirements.txt
 ```
+
+## ДЗ 2
+
+Запустите [03_mlflow.ipynb](nb/03_mlflow.ipynb)
