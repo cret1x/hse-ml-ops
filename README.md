@@ -45,3 +45,13 @@ source .venv/bin/activate
 python -m pip install -r tests/requirements.txt
 pytest
 ```
+
+### Streamlit
+
+```bash
+source .venv/bin/activate
+python -m pip install -r requirements-streamlit.txt
+streamlit run app.py
+```
+
+Для сравнения загрузите [базовый CSV](examples/baseline.csv) и [новый CSV](examples/current.csv)
